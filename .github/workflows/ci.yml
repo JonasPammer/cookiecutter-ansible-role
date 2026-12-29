@@ -12,6 +12,7 @@ permissions: read-all
       - ".github/cookiecutter-example.yml"
       - "{{ cookiecutter.project_slug }}/**"
       - "cookiecutter.json"
+      - "tests/**"
       - "requirements-dev.txt"
 
 jobs:
@@ -40,6 +41,11 @@ jobs:
           python3 -m venv cookiecutter-venv
           source cookiecutter-venv/bin/activate
           python3 -m pip install -r requirements-dev.txt
+
+      - name: Test boolean options
+        run: |
+          source cookiecutter-venv/bin/activate
+          python3 -m unittest discover -s tests -v
 
       - name: Generate example project from cookiecutter.
         run: |
