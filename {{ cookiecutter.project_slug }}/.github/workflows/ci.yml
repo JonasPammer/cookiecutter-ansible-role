@@ -156,10 +156,20 @@ jobs:
           python-version: "3.10"
 
       - name: setup/activate pre-commit cache
-        uses: actions/cache@v3
+        uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
         with:
           path: ~/.cache/pre-commit
           key: {% raw %}${{ hashFiles('**/.pre-commit-config.yaml') }}{% endraw %}
+
+      - name: build debian11 image which uses the debian archive
+        # the mirrors no longer carry all of its packages
+        if: matrix.distro == 'debian11'
+        run: |
+          docker build --tag geerlingguy/docker-debian11-ansible:latest - <<HEREDOC
+          FROM geerlingguy/docker-debian11-ansible:latest
+          RUN sed -i -E 's#(deb|security).debian.org#archive.debian.org#g' /etc/apt/sources.list \
+            && echo 'Acquire::Check-Valid-Until "false";' > /etc/apt/apt.conf.d/99archive
+          HEREDOC
 
       - name: Install test dependencies.
         run: pip3 install -r requirements-dev.txt
