@@ -1,6 +1,6 @@
 {
   $schema: "https://docs.renovatebot.com/renovate-schema.json",
-{%- if cookiecutter.use_renovate == "y" %}
+{%- if cookiecutter.use_renovate is sameas true or cookiecutter.use_renovate == "y" %}
   enabled: true,
 {%- else %}
   enabled: false,
